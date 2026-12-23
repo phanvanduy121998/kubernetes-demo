@@ -1,0 +1,25 @@
+name: Kubernetes YAML Check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate-yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate YAML files
+        run: |
+          pip install pyyaml
+          python -c "
+          import yaml, glob
+          for f in glob.glob('*.yaml'):
+              with open(f, 'r', encoding='utf-8') as file:
+                  list(yaml.safe_load_all(file))
+              print(f'OK: {f}')
+          "
