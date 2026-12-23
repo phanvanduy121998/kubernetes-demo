@@ -1,0 +1,13 @@
+apiVersion: v1 # 1. Phiên bản API (với Pod thì luôn là v1)
+kind: Pod # 2. Loại tài nguyên muốn tạo (ở đây là Pod)
+metadata: # 3. Thông tin định danh (nhãn tên cho cái khay)
+  name: tiem-kem-pod # Tên của Pod
+  labels: # Nhãn dán để sau này Service dễ tìm
+    app: tiem-kem
+spec: # 4. Bản thiết kế chi tiết bên trong Pod
+  containers: # Danh sách các "hộp cơm" (Container)
+    - name: web-kem # Tên của container
+      image: nginx:latest # Ảnh (image) dùng để chạy hộp cơm này
+      ports:
+        - containerPort: 80 # Cổng mở ra để giao tiếp
+

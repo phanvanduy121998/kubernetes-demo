@@ -1,0 +1,19 @@
+apiVersion: apps/v1 # 1. Phiên bản API (Deployment dùng apps/v1)
+kind: Deployment # 2. Loại tài nguyên
+metadata: # 3. Tên của Deployment
+  name: tiem-kem-deploy
+spec: # 4. Cấu hình chi tiết
+  replicas: 2 # Số lượng khay (Pod) muốn luôn luôn chạy
+  selector: # Cách người quản lý nhận diện khay của mình
+    matchLabels:
+      app: tiem-kem
+  template: # Bản mẫu của cái Pod (y hệt bài lúc nãy!)
+    metadata:
+      labels:
+        app: tiem-kem
+    spec:
+      containers:
+        - name: web-kem
+          image: nginx:latest
+          ports:
+            - containerPort: 80

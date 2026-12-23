@@ -1,0 +1,13 @@
+apiVersion: v1 # 1. Phiên bản API (Service dùng v1)
+kind: Service # 2. Loại tài nguyên
+metadata: # 3. Tên của cái cửa đón khách
+  name: tiem-kem-service
+spec: # 4. Cấu hình kết nối
+  type: NodePort # Mở cổng ra ngoài để trình duyệt máy anh vào được
+  selector: # Tìm các Pod có đúng nhãn này để chuyển khách vào
+    app: tiem-kem
+  ports:
+    - port: 80 # Cổng nội bộ của Service
+      targetPort: 80 # Cổng bên trong container web-kem (nginx)
+      nodePort: 30080 # Cổng mở trên laptop (từ 30000 đến 32767)
+
